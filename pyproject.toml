@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "helixforge"
+version = "0.1.0"
+description = "Auditable, durable protein-design agents."
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.10,<3",
+  "langgraph>=1.0,<2",
+  "langgraph-checkpoint-sqlite>=3,<4",
+  "langgraph-checkpoint-postgres>=3,<4",
+  "langchain-openai>=1,<2",
+  "sqlalchemy>=2,<3",
+  "psycopg[binary,pool]>=3.2,<4",
+  "httpx>=0.28,<1",
+  "biopython>=1.85,<2",
+  "psutil>=6,<8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.11"]
+
+[project.scripts]
+helixforge = "helixforge.cli:main"
+helixforge-artifact-review = "helixforge.artifact_review.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]

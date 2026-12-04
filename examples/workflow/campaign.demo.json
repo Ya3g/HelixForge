@@ -1,0 +1,26 @@
+{
+  "name": "synthetic-workflow-demo",
+  "label": "synthetic-demo",
+  "modality": "minibinder",
+  "lengths": [40, 100],
+  "target": {
+    "name": "SYNTHETIC_TARGET_NOT_FOR_SCIENCE",
+    "start": 1,
+    "end": 236,
+    "sequence": "ACDEFGHIKLMNPQRSTVWYACDEFGHIKLMNPQRSTVWYACDEFGHIKLMNPQRSTVWYACDEFGHIKLMNPQRSTVWYACDEFGHIKLMNPQRSTVWYACDEFGHIKLMNPQRSTVWYACDEFGHIKLMNPQRSTVWYACDEFGHIKLMNPQRSTVWYACDEFGHIKLMNPQRSTVWYACDEFGHIKLMNPQRSTVWYACDEFGHIKLMNPQRSTVWYACDEFGHIKLMNPQRS"
+  },
+  "routes": [["synthetic_generator"]],
+  "evaluators": ["synthetic_evaluator"],
+  "policy": {
+    "thresholds": [{"metric": "synthetic_score", "minimum": 0.5}],
+    "rank_metric": "synthetic_score",
+    "rank_provider": "synthetic_evaluator@synthetic-example-1",
+    "min_candidates": 1
+  },
+  "budget": {
+    "max_rounds": 2,
+    "max_jobs": 6,
+    "max_reserved_seconds": 300
+  },
+  "methodology": "Synthetic workflow demonstration only. The target, candidates and scores are artificial."
+}

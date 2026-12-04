@@ -1,0 +1,56 @@
+{
+  "data_dir": "/srv/helixforge-data",
+  "max_concurrent_jobs": 2,
+  "gpus": [{"id": "0", "capacity_mb": 40000}],
+  "tools": {
+    "bindcraft2": {
+      "kind": "bindcraft2",
+      "role": "generate",
+      "modalities": ["minibinder", "VHH"],
+      "argv": ["/srv/envs/bindcraft/bin/bindcraft"],
+      "cwd": "/srv/HelixForge/external/BindCraft2",
+      "gpu_memory_mb": 20000,
+      "timeout_seconds": 14400,
+      "version": "REPLACE_WITH_PINNED_COMMIT"
+    },
+    "rfdiffusion": {
+      "kind": "rfdiffusion",
+      "role": "generate",
+      "modalities": ["minibinder"],
+      "argv": ["/srv/envs/rfdiffusion/bin/python", "scripts/run_inference.py"],
+      "cwd": "/srv/HelixForge/external/RFdiffusion",
+      "gpu_memory_mb": 20000,
+      "timeout_seconds": 14400,
+      "version": "REPLACE_WITH_PINNED_COMMIT"
+    },
+    "proteinmpnn": {
+      "kind": "proteinmpnn",
+      "role": "transform",
+      "modalities": ["minibinder"],
+      "argv": ["/srv/envs/proteinmpnn/bin/python", "protein_mpnn_run.py"],
+      "cwd": "/srv/HelixForge/external/ProteinMPNN",
+      "gpu_memory_mb": 4000,
+      "timeout_seconds": 3600,
+      "version": "REPLACE_WITH_PINNED_COMMIT"
+    },
+    "alphafold": {
+      "kind": "alphafold_http",
+      "role": "evaluate",
+      "modalities": ["minibinder", "VHH"],
+      "base_url": "https://REPLACE_WITH_PROVIDER_ENDPOINT",
+      "api_key_env": "ALPHAFOLD_API_KEY",
+      "timeout_seconds": 3600,
+      "request_timeout_seconds": 60,
+      "poll_seconds": 10,
+      "max_attempts": 2,
+      "version": "REPLACE_WITH_PROVIDER_MODEL_VERSION"
+    }
+  },
+  "llm": {
+    "model": "REPLACE_WITH_EXACT_MODEL_ID",
+    "api_key_env": "OPENAI_API_KEY",
+    "api": "responses",
+    "timeout_seconds": 90,
+    "max_retries": 2
+  }
+}

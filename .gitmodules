@@ -1,0 +1,9 @@
+[submodule "external/BindCraft2"]
+	path = external/BindCraft2
+	url = https://github.com/PacesaLab/BindCraft2.git
+[submodule "external/RFdiffusion"]
+	path = external/RFdiffusion
+	url = https://github.com/RosettaCommons/RFdiffusion.git
+[submodule "external/ProteinMPNN"]
+	path = external/ProteinMPNN
+	url = https://github.com/dauparas/ProteinMPNN.git

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "target_sequence_sha256": "3c9140fc38f7bd4b0b5e1b12959f307aad436800f42405a36177792cfaf3a3bf",
+  "candidates": [
+    {
+      "candidate_id": "HF-001",
+      "job_id": "demo-1",
+      "source": "Synthetic example fixture",
+      "evidence": [
+        {
+          "kind": "candidate_file",
+          "path": "HF-001.txt",
+          "sha256": "e0b2a632c2ee733d6de037e83712a4ae5f770f6ca2e8410b97dd3384277fcda3"
+        },
+        {
+          "kind": "job_receipt",
+          "path": "HF-001.json",
+          "sha256": "d55aeff682d1b904e5e618de31158f0908f8d435290dd97bc52066b01ef24498"
+        }
+      ]
+    },
+    {
+      "candidate_id": "HF-002",
+      "job_id": "demo-2",
+      "source": "Synthetic example fixture",
+      "evidence": [
+        {
+          "kind": "candidate_file",
+          "path": "HF-002.txt",
+          "sha256": "41c79b6073f62ccffbb03b93480951a250871471781148b9077250c3f467ab2f"
+        }
+      ]
+    }
+  ]
+}

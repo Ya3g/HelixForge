@@ -1,0 +1,29 @@
+{
+  "data_dir": "../../.helixforge/demo",
+  "max_concurrent_jobs": 2,
+  "tools": {
+    "synthetic_generator": {
+      "kind": "command",
+      "role": "generate",
+      "modalities": ["minibinder"],
+      "argv": ["python", "examples/workflow/synthetic_tool.py", "generate", "{input}", "{output}"],
+      "cwd": "../..",
+      "timeout_seconds": 30,
+      "version": "synthetic-example-1"
+    },
+    "synthetic_evaluator": {
+      "kind": "command",
+      "role": "evaluate",
+      "modalities": ["minibinder"],
+      "argv": ["python", "examples/workflow/synthetic_tool.py", "evaluate", "{input}", "{output}"],
+      "cwd": "../..",
+      "timeout_seconds": 30,
+      "version": "synthetic-example-1"
+    }
+  },
+  "llm": {
+    "model": "REPLACE_WITH_EXACT_MODEL_ID",
+    "api_key_env": "OPENAI_API_KEY",
+    "api": "responses"
+  }
+}

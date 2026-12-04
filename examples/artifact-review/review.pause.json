@@ -1,0 +1,5 @@
+{
+  "target_file": "demo.fasta",
+  "prompt": "[pause-on-gaps]",
+  "review_target_count": 2
+}

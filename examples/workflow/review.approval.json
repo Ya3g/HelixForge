@@ -1,0 +1,10 @@
+{
+  "approved": false,
+  "reviewer": "REPLACE_WITH_REVIEWER",
+  "attestations": {
+    "construct": false,
+    "novelty": false,
+    "biological_access": false,
+    "computational_limitations": false
+  }
+}
