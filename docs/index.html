@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HelixForge is a durable, auditable workflow agent for configurable protein-design campaigns.">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>HelixForge | Protein Design Workflow Agent</title>
+  <link rel="icon" href="assets/helix.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="HelixForge home">
+        <img src="assets/helix.svg" alt="" width="34" height="34">
+        HelixForge
+      </a>
+      <nav aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#demo">Demo</a>
+      </nav>
+      <a class="repo-link" href="https://github.com/Ya3g/HelixForge">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="title">
+      <img class="hero-image" src="assets/protein-ribbon.jpg" alt="" fetchpriority="high">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="title">HelixForge</h1>
+          <p class="hero-lead">A durable, auditable agent for protein-design workflows.</p>
+          <p class="hero-description">Coordinate scientific tools, recover interrupted runs, and carry candidate evidence from configuration to human review.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#demo">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6V6Z"/></svg>
+              View demo
+            </a>
+            <a class="button button-quiet" href="#architecture">
+              Architecture
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7"/></svg>
+            </a>
+          </div>
+        </div>
+        <a class="image-credit" href="https://github.com/RosettaCommons/RFdiffusion">Protein ribbon artwork: RFdiffusion</a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="overview" aria-labelledby="overview-title">
+      <p class="eyebrow section-index"><span>01</span> Project Overview</p>
+      <h2 id="overview-title">Beyond a chain of scripts.</h2>
+      <p class="intro">Protein-design tools can generate and score candidates. HelixForge handles what happens between those calls: resource admission, restart recovery, evidence tracking, and approval.</p>
+      <div class="overview-grid">
+        <article>
+          <p class="label">Motivation</p>
+          <h3>Keep the history with the run.</h3>
+          <p>Scientific tools run in different environments and produce different artifacts. Manual handoffs make it hard to recover an interrupted job or explain where a score came from.</p>
+        </article>
+        <article>
+          <p class="label">Problem Definition</p>
+          <h3>Run a bounded campaign.</h3>
+          <p>Given an operator-defined target, allowed tools, an evidence policy, and a compute budget, execute the campaign without losing job state or bypassing the release decision.</p>
+        </article>
+        <article>
+          <p class="label">Solution Approach</p>
+          <h3>Put the workflow in charge.</h3>
+          <p>A predefined graph owns transitions and stopping rules. Configuration defines scientific inputs and permitted routes. An optional language model can select only from authorized actions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section architecture" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <p class="eyebrow section-index"><span>02</span> System Architecture</p>
+        <h2 id="architecture-title">One campaign, three layers.</h2>
+        <p class="intro">The CLI advances the graph. Workers supervise tools independently, and a durable record connects the decisions to their evidence.</p>
+        <figure class="architecture-figure">
+          <div class="architecture-lane">
+            <div class="lane-label"><span>01</span> Control</div>
+            <ol class="nodes">
+              <li><strong>Campaign + Settings</strong><small>Inputs, policy, budget</small></li>
+              <li><strong>LangGraph Runtime</strong><small>Dispatch, observe, decide</small></li>
+              <li><strong>Durable Checkpoints</strong><small>Tool and review waits</small></li>
+            </ol>
+          </div>
+          <div class="architecture-lane">
+            <div class="lane-label"><span>02</span> Execution</div>
+            <ol class="nodes">
+              <li><strong>SQL Job Queue</strong><small>Claims and reservations</small></li>
+              <li><strong>Worker + Supervisor</strong><small>Retries, cancellation, recovery</small></li>
+              <li><strong>Tool Adapters</strong><small>Local processes or async HTTP</small></li>
+            </ol>
+          </div>
+          <div class="architecture-lane">
+            <div class="lane-label"><span>03</span> Evidence</div>
+            <ol class="nodes">
+              <li><strong>Validated Results</strong><small>Candidate IDs and score sources</small></li>
+              <li><strong>Screen and Select</strong><small>Evidence gates and diversity</small></li>
+              <li><strong>Review Before Export</strong><small>Named approval and checksums</small></li>
+            </ol>
+          </div>
+          <figcaption>Tool results return to the graph. It can dispatch the next stage, start another permitted round, or stop for review.</figcaption>
+        </figure>
+        <a class="text-link" href="https://github.com/Ya3g/HelixForge/blob/main/technical/architecture.md">Read the architecture notes <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="implementation" aria-labelledby="implementation-title">
+      <p class="eyebrow section-index"><span>03</span> Implementation</p>
+      <h2 id="implementation-title">What the runtime enforces.</h2>
+      <div class="implementation-grid">
+        <div class="implementation-list">
+          <article>
+            <span class="item-index">I.</span>
+            <div><h3>Explicit tool contracts</h3><p>Python and Pydantic validate campaign settings and tool results. Adapters connect BindCraft2, RFdiffusion, ProteinMPNN, local evaluators, and an asynchronous AlphaFold HTTP provider. Scientific environments and model assets are installed separately.</p></div>
+          </article>
+          <article>
+            <span class="item-index">II.</span>
+            <div><h3>Conservative recovery</h3><p>Job claims reserve configured capacity. Per-job supervisors record terminal artifacts independently of the CLI. If execution cannot be confirmed stopped, the job is marked uncertain and held for operator reconciliation.</p></div>
+          </article>
+          <article>
+            <span class="item-index">III.</span>
+            <div><h3>Evidence and release</h3><p>Screening preserves rejection reasons and metric-provider provenance. The graph requires a named approval and settled jobs before it publishes a checksummed local export.</p></div>
+          </article>
+        </div>
+        <aside class="stack" aria-label="Execution profile">
+          <p class="eyebrow">Execution Profile</p>
+          <dl>
+            <div><dt>Interface</dt><dd>Python CLI</dd></div>
+            <div><dt>Orchestration</dt><dd>LangGraph</dd></div>
+            <div><dt>Persistence</dt><dd>SQLite / PostgreSQL</dd></div>
+            <div><dt>Production topology</dt><dd>Single Linux host</dd></div>
+            <div><dt>Release</dt><dd>Local artifacts only</dd></div>
+          </dl>
+          <a class="text-link" href="https://github.com/Ya3g/HelixForge/blob/main/technical/tool-contracts.md">Explore tool contracts <span aria-hidden="true">&#8599;</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section demo" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <p class="eyebrow section-index"><span>04</span> Screen Recording</p>
+        <h2 id="demo-title">An end-to-end campaign.</h2>
+        <p class="intro">The planned screen recording follows a real campaign on the server, from CLI validation and GPU inference through evidence inspection, human review, and local export.</p>
+        <div class="demo-grid">
+          <figure class="recording">
+            <video id="recording" controls playsinline preload="metadata" hidden aria-label="HelixForge end-to-end CLI screen recording">
+              Your browser does not support embedded video.
+            </video>
+            <div class="video-fallback" id="video-fallback">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m9 9 6 3-6 3V9Z"/></svg>
+              <strong id="recording-status">Recording pending</strong>
+            </div>
+            <figcaption><span><span class="signal"></span> End-to-end server run</span><a id="open-video" hidden>Open video <span aria-hidden="true">&#8599;</span></a></figcaption>
+          </figure>
+          <aside class="demo-outline" aria-label="Recording outline">
+            <p class="eyebrow">Walkthrough Outline</p>
+            <ol>
+              <li><span>01</span> Validate and start</li>
+              <li><span>02</span> Run real tools on the server</li>
+              <li><span>03</span> Inspect jobs and evidence</li>
+              <li><span>04</span> Approve and verify export</li>
+            </ol>
+            <p class="demo-note">The recording will document one configured tool route. Computational scores are not measurements of binding.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap scope" aria-labelledby="scope-title">
+      <p class="eyebrow section-index"><span>05</span> Verification Scope</p>
+      <h2 id="scope-title">What the demo covers.</h2>
+      <div class="scope-grid">
+        <div><h3>In the server recording</h3><p>One end-to-end campaign, including real GPU inference, persisted job state, computational results, human review, and checksummed export after approval.</p></div>
+        <div><h3>Outside the demo</h3><p>General performance across targets, long-term reliability of external providers, and experimental validation. Computational screening does not establish binding or biological activity.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><img src="assets/helix.svg" alt="" width="30" height="30">HelixForge</a>
+      <div>
+        <a href="https://github.com/Ya3g/HelixForge">Source code <span aria-hidden="true">&#8599;</span></a>
+        <a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

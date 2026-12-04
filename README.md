@@ -2,6 +2,8 @@
 
 HelixForge is an auditable, durable agent for configurable protein-design campaigns. It observes campaign state, selects among authorized actions, coordinates candidate generation and computational evaluation, recovers from tool failures and pauses for human approval before exporting evidence.
 
+See the [project website](docs/index.html).
+
 The repository contains a tool-using agent runtime with persistent state, job supervision, GPU reservations, retries, cancellation, uncertainty handling, candidate provenance, selection and review/export.
 
 BindCraft2, RFdiffusion, ProteinMPNN, AlphaFold and external prediction services run in their own environments. HelixForge does not install or validate their environments or weights, does not infer affinity from an execution receipt and does not submit results to an external service.
